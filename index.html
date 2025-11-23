@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №2 - CSS</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        #header-section {
+            background-color: #e3f2fd;
+        }
+        
+        .fixed-element {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ff9800;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: bold;
+        }
+        
+        .relative-box {
+            position: relative;
+            background-color: #e1bee7;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .relative-box::before {
+            content: "Відносне позиціонування";
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            background-color: #9c27b0;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .absolute-container {
+            position: relative;
+            height: 200px;
+            background-color: #fff3e0;
+            border: 2px dashed #ff9800;
+        }
+        
+        .absolute-element {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: #ff5722;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .float-left {
+            float: left;
+            margin: 0 20px 10px 0;
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        
+        .nav-menu {
+            background-color: #333;
+            overflow: hidden;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .nav-item {
+            float: left;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .nav-item:hover {
+            background-color: #575757;
+        }
+        
+        .checkbox-container {
+            margin: 20px 0;
+        }
+        
+        .checkbox-wrapper {
+            display: block;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper {
+            background-color: #f0f0f0;
+            border: 2px solid #ccc;
+        }
+        
+        .checkbox-wrapper:has(input:checked) {
+            background-color: #c8e6c9;
+            border: 2px solid #4CAF50;
+        }
+        
+        .checkbox-wrapper:hover {
+            background-color: #e8f5e9;
+            border-color: #81c784;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper label {
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+        }
+        
+        .flexbox-variant {
+            margin: 30px 0;
+        }
+        
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .flex-item {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            border-radius: 5px;
+        }
+        
+        .flex-row-top .flex-item {
+            flex: 0 0 calc(12.5% - 9px);
+        }
+        
+        .flex-item.green {
+            background-color: #4CAF50;
+        }
+        
+        .flex-item.yellow {
+            background-color: #FDD835;
+            color: #333;
+        }
+        
+        .flex-row-bottom .flex-item {
+            flex: 1;
+            height: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="fixed-element">Lab #2</div>
+    
+    <div class="container">
+        <h1>Лабораторна робота №2: Каскадні таблиці стилів</h1>
+        
+        <div class="section" id="header-section">
+            <h2>1. Inline-опис стилю</h2>
+            <p style="color: #e91e63; font-weight: bold; font-size: 18px; text-decoration: underline;">
+                Це текст з inline-стилем: рожевий колір, жирний шрифт, підкреслення
+            </p>
+            <div style="background: linear-gradient(to right, #667eea, #764ba2); padding: 15px; color: white; border-radius: 8px; margin-top: 10px;">
+                Блоковий елемент з градієнтним фоном (inline style)
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2. Стилі через контейнер &lt;style&gt;</h2>
+            <p class="highlight-text">Цей параграф використовує клас з секції &lt;style&gt;</p>
+            <p id="unique-paragraph">Цей параграф має унікальний ідентифікатор</p>
+        </div>
+        
+        <div class="section external-styles">
+            <h2>3. Зовнішній CSS-файл</h2>
+            <p class="external-text">Ці стилі підключені з файлу styles.css</p>
+            <span class="inline-element">Рядковий елемент</span>
+            <span class="inline-element">Ще один рядковий елемент</span>
+        </div>
+        
+        <div class="section">
+            <h2>4. Позиціонування елементів</h2>
+            
+            <div class="relative-box">
+                <p>Цей блок має відносне позиціонування (position: relative)</p>
+                <p>Псевдоелемент ::before розташований абсолютно відносно цього блоку</p>
+            </div>
+            
+            <div class="absolute-container">
+                <p style="padding: 10px;">Контейнер з relative позиціонуванням</p>
+                <div class="absolute-element">
+                    Абсолютне позиціонування
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; color: #666;">
+                <strong>Помітка:</strong> Оранжевий елемент "Lab #2" у правому верхньому куті має фіксоване позиціонування
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2>5. Властивість Float</h2>
+            
+            <nav class="nav-menu clearfix">
+                <a href="#" class="nav-item">Головна</a>
+                <a href="#" class="nav-item">Про нас</a>
+                <a href="#" class="nav-item">Послуги</a>
+                <a href="#" class="nav-item">Контакти</a>
+            </nav>
+            
+            <div class="clearfix">
+                <div class="float-left">Зображення<br>(float: left)</div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>6. Checkbox з оформленням залежно від стану</h2>
+            <div class="checkbox-container">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">HTML - Мова розмітки</label>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">CSS - Каскадні таблиці стилів</label>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">JavaScript - Мова програмування</label>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Flexbox - Модель компонування</label>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Grid - Система сітки</label>
+                </div>
+            </div>
+            <p style="color: #666; font-style: italic; margin-top: 15px;">
+                * Відмітьте checkbox, щоб побачити зміну оформлення (колір фону та рамки)
+            </p>
+        </div>
+        
+        <div class="section flexbox-variant">
+            <h2>7. Flexbox контейнер згідно варіанту</h2>
+            <p style="margin-bottom: 20px;">Контейнер з елементами, розміщеними за допомогою Flexbox:</p>
+            
+            <div class="flex-container flex-row-top">
+                <div class="flex-item green">1</div>
+                <div class="flex-item yellow">2</div>
+                <div class="flex-item yellow">3</div>
+                <div class="flex-item yellow">4</div>
+                <div class="flex-item yellow">5</div>
+                <div class="flex-item yellow">6</div>
+                <div class="flex-item yellow">7</div>
+                <div class="flex-item yellow">8</div>
+            </div>
+            
+            <div class="flex-container flex-row-bottom">
+                <div class="flex-item green">9</div>
+            </div>
+        </div>
+        
+        <div class="section" style="background-color: #f9f9f9;">
+            <h2>Підсумок</h2>
+            <p>У цій лабораторній роботі продемонстровано:</p>
+            <ul>
+                <li>✓ Три способи підключення CSS (inline, &lt;style&gt;, зовнішній файл)</li>
+                <li>✓ Селектори тегів, класів та ідентифікаторів</li>
+                <li>✓ Позиціонування: absolute, relative, fixed</li>
+                <li>✓ Властивість float для навігації та обтікання</li>
+                <li>✓ Checkbox з динамічним оформленням</li>
+                <li>✓ Flexbox компонування згідно варіанту</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
